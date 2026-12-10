@@ -107,7 +107,7 @@ class ComercioService:
                 raise ValueError(f"Estoque insuficiente para {item.produto.descricao}.")
         for item in itens:
             item.produto.estoque -= item.quantidade
-            venda.itens.append(VendaItem(item.produto, item.quantidade, item.preco))
+            venda.adicionar_item(VendaItem(item.produto, item.quantidade, item.preco))
         self.vendas.append(venda)
         self.carrinhos[email] = []
         return venda
