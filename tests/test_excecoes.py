@@ -46,7 +46,7 @@ class TestEntidades(unittest.TestCase):
             self.produto.estoque = -2
         with self.assertRaises(ValueError):
             self.cliente.nome = " "
-        self.assertFalse(hasattr(self.produto, "__estoque"))
+        self.assertNotIn("estoque", self.produto.__dict__)
 
 
 class TestRegrasService(unittest.TestCase):
