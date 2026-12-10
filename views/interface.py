@@ -2,11 +2,11 @@ import streamlit as st
 from services import ComercioService
 
 def executar():
+    st.set_page_config(page_title="Comércio eletrônico", page_icon="🛒", layout="wide")
     if "service" not in st.session_state:
         st.session_state.service = ComercioService()
     service = st.session_state.service
 
-    st.set_page_config(page_title="Comércio eletrônico", page_icon="🛒", layout="wide")
     st.title("Sistema de Comércio Eletrônico")
     st.caption("POO — Lista 11 — Exceções | Organização em camadas: Model, Service e View")
 
